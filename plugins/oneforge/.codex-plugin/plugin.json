@@ -1,0 +1,17 @@
+{
+  "name": "oneforge",
+  "version": "0.1.0",
+  "description": "Turn a short brief into working software with local acceptance checks.",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "OneForge",
+    "shortDescription": "Build from a brief and verify real user journeys",
+    "longDescription": "Define acceptance criteria, build the app, run black-box checks and track which evidence is still current after an edit.",
+    "developerName": "OneForge",
+    "category": "Developer Tools",
+    "brandColor": "#087E66",
+    "defaultPrompt": [
+      "Build a local repair tracker with a searchable queue and CSV export."
+    ]
+  }
+}

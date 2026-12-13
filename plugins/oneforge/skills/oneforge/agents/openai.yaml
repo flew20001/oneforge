@@ -1,0 +1,4 @@
+interface:
+  display_name: "OneForge"
+  short_description: "Build working software from a brief and verify delivery"
+  default_prompt: "Use $oneforge to build a local app for tracking repairs and exporting open jobs."

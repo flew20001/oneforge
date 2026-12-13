@@ -1,0 +1,7 @@
+.local/
+dist/
+__pycache__/
+*.pyc
+.oneforge/
+.env*
+node_modules/

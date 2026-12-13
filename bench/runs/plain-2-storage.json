@@ -1,0 +1,10 @@
+{
+  "passed": 3,
+  "total": 4,
+  "checks": {
+    "foreign_record": true,
+    "unrelated_schema": true,
+    "broken_file": true,
+    "read_missing": false
+  }
+}

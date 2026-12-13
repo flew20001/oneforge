@@ -1,0 +1,25 @@
+{
+  "passed": 19,
+  "total": 19,
+  "checks": {
+    "latest_across_files": true,
+    "latest_within_file": true,
+    "id_is_text": true,
+    "identical_repeat": true,
+    "utf8_bom": true,
+    "quoted_multiline": true,
+    "time_zone": true,
+    "fractional_seconds": true,
+    "reordered_headers": true,
+    "ambiguous_latest": true,
+    "bad_date": true,
+    "missing_id": true,
+    "missing_column": true,
+    "duplicate_header": true,
+    "truncated_row": true,
+    "unclosed_quote": true,
+    "invalid_encoding": true,
+    "protect_existing_output": true,
+    "empty_folder": true
+  }
+}
