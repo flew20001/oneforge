@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%2306735d'/%3E%3Cpath d='M5 13l5 5 9-12' stroke='white' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+<title>维修工单 · 匠记</title>
+<style>
+*{box-sizing:border-box}
+:root{--green:#06735d;--line:#e1e7e6;--muted:#637570;--ink:#172d29}
+body{margin:0;background:#f5f7f7;color:var(--ink);font:15px/1.55 "Segoe UI","Microsoft YaHei",sans-serif}
+button,a,input,textarea{font:inherit;color:inherit}
+button,a{cursor:pointer;text-decoration:none;background:none;border:none}
+button,a,.row{display:flex;align-items:center;justify-content:center;gap:8px}
+button,a{padding:10px 17px;font-weight:600;font-size:14px;border-radius:9px;white-space:nowrap}
+button:disabled{cursor:wait;opacity:.55}
+button:hover,a:hover{background:#eff6f4}
+:focus-visible{outline:3px solid #61cdb7;outline-offset:2px}
+svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.85;stroke-linejoin:round;stroke-linecap:round}
+header{background:white;border-bottom:1px solid var(--line)}
+.wrap{max-width:1152px;padding:0 36px;margin:auto}
+nav,.between{display:flex;align-items:center;justify-content:space-between;gap:12px}
+nav{height:72px}
+.brand{font-size:20px;letter-spacing:1px;font-weight:750;gap:11px}
+.brand svg{background:var(--green);color:white;padding:8px;width:37px;height:37px;border-radius:11px}
+.local{font-size:13px;color:var(--muted)}
+nav .local:before,.pill:before{content:"";height:7px;width:7px;border-radius:50%;background:#17aa81;box-shadow:0 0 0 4px #e4f7ef}
+h1,h2,p{margin:0}
+h1{font-size:30px;letter-spacing:1px}
+.title{margin:34px 0 22px}
+.primary{background:var(--green);color:white;box-shadow:0 2px 4px #0a534018}
+.primary:hover{background:#025846}
+.outline{background:white;border:1px solid #d6dfdd}
+.summary{background:linear-gradient(117deg,#113b36,#10554b 67%,#0c6454);border-radius:18px;display:flex;position:relative;overflow:hidden;color:white;padding:31px 0;isolation:isolate}
+.summary:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#b3f7e417 1px,transparent 1px),linear-gradient(90deg,#b3f7e417 1px,transparent 1px);background-size:25px 25px;mask-image:linear-gradient(90deg,transparent 37%,black);z-index:-1}
+.metric{width:22%;padding-left:4%;position:relative}
+.metric+.metric:before{content:"";position:absolute;left:0;height:66%;top:17%;border-left:1px solid #ffffff35}
+.metric span{display:flex;align-items:center;gap:9px;font-size:14px;color:#d7ece5}
+.metric b{display:block;line-height:1.1;font-size:42px;margin-top:13px;font-weight:600;font-variant-numeric:tabular-nums}
+.metric:first-child b{color:#9bffda}
+.art{position:absolute;right:2%;top:0;width:34%;height:100%;z-index:-1}
+.panel{background:white;border-radius:16px;border:1px solid var(--line);margin:24px 0 45px;box-shadow:0 4px 14px #1d3c3305}
+.toolbar{padding:20px 23px}
+.filters{display:flex;gap:3px;background:#f2f5f4;padding:4px;border-radius:10px}
+.filters button{color:var(--muted);padding:6px 17px;border-radius:7px}
+.filters button[aria-pressed=true]{background:white;color:var(--green);box-shadow:0 1px 4px #163d311a}
+.search{position:relative;width:320px;max-width:100%}
+.search svg{position:absolute;left:13px;top:12px;color:var(--muted)}
+input,textarea{border:1px solid #d9e1df;border-radius:9px;width:100%;padding:10px 13px;background:white}
+input[type=search]{padding:0 10px 0 41px;height:42px;font-size:14px}
+::placeholder{color:#798783}
+.grid{display:grid;grid-template-columns:1.05fr 1.45fr 3fr 1fr 1.05fr;align-items:center;gap:22px;padding:20px 26px;border-top:1px solid #edf0ef;font-size:14px}
+.head{background:#f8faf9;color:var(--muted);font-size:13px;padding-block:12px}
+.grid>:last-child{justify-self:end}
+.number{font-weight:600;letter-spacing:.3px}
+small{display:block;font-size:12px;color:var(--muted);font-weight:400;margin-top:3px}
+.customer,.issue{overflow-wrap:anywhere;white-space:pre-wrap}
+.customer{font-weight:600;font-size:15px}
+.issue{color:#41504c}
+.pill{color:#93520c;background:#fff4dd;border-radius:30px;padding:4px 11px;justify-self:start;font-size:13px;white-space:nowrap}
+.pill:before{background:#df8b20;box-shadow:none}
+.completed{background:#e7f7ef;color:var(--green)}
+.completed:before{background:#15a86f}
+.finish{color:var(--green);font-size:13px;padding:7px 10px;border:1px solid #bcdcd3}
+.finish svg{width:16px;height:16px}
+.empty{padding:48px 10px 58px;text-align:center;color:var(--muted);font-size:14px}
+.empty strong{display:block;color:var(--ink);font-size:18px;margin:12px 0 6px}
+.empty svg{width:66px;height:66px;color:var(--green);padding:16px;background:#e9f7f2;border-radius:20px;stroke-width:1.55}
+dialog{color:inherit;width:min(465px,94vw);border:none;border-radius:17px;padding:26px;box-shadow:0 12px 80px #081e2440}
+dialog::backdrop{background:#09211e60;backdrop-filter:blur(3px)}
+dialog label{display:block;margin:18px 0 7px;font-weight:600}
+dialog .row{justify-content:flex-end;margin-top:22px}
+textarea{resize:vertical;min-height:125px}
+#message{color:#ac3522}
+#toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%);border-radius:10px;background:#163b35;color:white;padding:11px 22px;white-space:nowrap}
+#toast:empty{display:none}
+@media(max-width:800px){
+.wrap{padding:0 18px}nav{height:62px}.title{margin:24px 0 17px}h1{font-size:23px}.title button,.title a{padding:10px 12px}
+.art{display:none}.metric{width:33.33%;padding:0;text-align:center}.metric span{justify-content:center;gap:5px;font-size:13px}.metric span svg{width:16px}.metric b{font-size:34px;margin-top:10px}.summary{padding:23px 0;border-radius:14px}
+.panel{margin-top:16px}.toolbar{flex-direction:column-reverse;padding:15px}.search,.filters{width:100%}.filters button{flex:1;padding:7px}.head{display:none}
+article.grid{grid-template-columns:1fr auto;gap:11px;padding:18px}.number{grid-column:1;grid-row:1;font-size:13px;color:var(--muted)}small{display:inline;margin-left:8px}.pill{grid-column:2;grid-row:1;justify-self:end}.customer,.issue{grid-column:1/-1}.customer{font-size:17px}.issue{font-size:15px}.grid>:last-child{grid-column:2}article .local{display:none}.finish{padding:10px 14px}
+input,textarea,input[type=search]{font-size:16px}
+}
+@media(max-width:540px){.wide{display:none}.title button,.title a{font-size:13px;gap:4px}.brand{font-size:18px}.local{font-size:12px}}
+@media(max-width:365px){.wrap{padding:0 10px}.metric span svg{display:none}.title a,.title button{padding:9px}h1{font-size:20px}}
+</style>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true">
+<symbol id="tool" viewBox="0 0 24 24"><path d="M14 6l4 4 4-4a6 6 0 0 1-8 8L6 22a2.83 2.83 0 0 1-4-4l8-8a6 6 0 0 1 8-8z"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="tick" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="18" rx="2"/><rect x="8" y="2" width="8" height="5" rx="2" fill="currentColor"/><path d="M8 12h8m-8 5h5"/></symbol>
+</svg>
+<header><nav class="wrap"><div class="row brand"><svg><use href="#tool"/></svg>匠记维修</div><span class="row local">本地存储</span></nav></header>
+<main class="wrap">
+<div class="between title"><h1>维修工单</h1><div class="row">
+<a class="outline" aria-label="导出待处理工单 CSV" href="/open.csv" download title="导出所有待处理工单 CSV"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5"/></svg><span>导出<span class="wide">待处理</span> CSV</span></a>
+<button class="primary" id="add"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg>新增工单</button></div></div>
+<section class="summary">
+<div class="metric"><span><svg><use href="#clock"/></svg>待处理</span><b id="pending">–</b></div>
+<div class="metric"><span><svg><use href="#check"/></svg>已完工</span><b id="finished">–</b></div>
+<div class="metric"><span><svg><use href="#book"/></svg>工单总数</span><b id="total">–</b></div>
+<svg class="art" viewBox="0 0 340 150" aria-hidden="true" stroke="#82debf" stroke-width="1.35">
+<g opacity=".55"><path d="M17 68 198 6l123 57-169 79zM32 108l262-92M80 14l221 107" stroke-dasharray="4 6"/><path d="M30 44h10m-5-5v10m248 43h12m-6-6v12M78 123h12m-6-6v12"/></g>
+<g transform="translate(32 -1)">
+<path d="M53 63l111-25 62 24v49l-111 27-62-26z" fill="#125247"/>
+<path d="M53 63l62 26 111-27m-111 27v49M53 80l62 27 111-28M62 91v16l42 18v-16z"/>
+<path d="M53 63l9-12 106-24 50 20 8 15-111 27z" fill="#227663"/>
+<path d="M62 51l55 22 101-26M117 73l-2 16"/>
+<path d="M108 51V34q0-5 5-6l45-10 8 3q4 2 4 6v11l-8 2-6-3v-8l-35 8v12l-7 2z" fill="#164e43"/>
+<path d="M114 51V37q0-5 5-6l46-10m-3 19V29l-6 0"/>
+<path d="M128 97l13-3v16l-13 3zm70-17 13-3v16l-13 3z" fill="#a4f5d1"/>
+<path d="M161 101l21-5v10l-21 5z"/>
+</g></svg></section>
+<section class="panel">
+<div class="between toolbar"><div class="filters"><button aria-pressed="true">全部</button><button aria-pressed="false">待处理</button><button aria-pressed="false">已完工</button></div>
+<label class="search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><input type="search" id="query" aria-label="搜索工单" placeholder="搜索工单号、客户或故障描述"></label></div>
+<div class="grid head"><span>工单号</span><span>客户</span><span>故障描述</span><span>状态</span><span>操作</span></div>
+<div id="list"></div></section></main>
+<dialog id="modal" aria-labelledby="heading"><form id="form">
+<div class="between"><h2 id="heading">新增工单</h2><button type="button" id="close" aria-label="关闭"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
+<label for="customer">客户</label><input id="customer" maxlength="80" required autofocus placeholder="输入客户姓名或单位">
+<label for="issue">故障描述</label><textarea id="issue" maxlength="1000" required placeholder="描述设备和需要维修的问题"></textarea>
+<p id="message" role="alert"></p><div class="row"><button type="button" class="outline" id="cancel">取消</button><button class="primary" id="save">保存工单</button></div>
+</form></dialog>
+<div id="toast" role="status"></div>
+<script>
+const $=id=>document.getElementById(id);
+const tabs=[...document.querySelectorAll('.filters button')];
+const modal=$('modal'), list=$('list'), query=$('query');
+let jobs=[],filter=0,timer;
+
+function notify(text){
+  clearTimeout(timer);
+  $('toast').textContent=text;
+  timer=setTimeout(()=>$('toast').textContent='',3200);
+}
+async function request(path,options){
+  let res;
+  try{res=await fetch(path,options)}
+  catch{throw Error('无法连接本地服务，请检查后重试')}
+  const value=await res.json();
+  if(!res.ok)throw Error(value.error);
+  return value;
+}
+function select(i){
+  filter=i;
+  tabs.forEach((t,k)=>t.setAttribute('aria-pressed',k===i));
+  render();
+}
+function render(){
+  const completed=jobs.filter(j=>j.done).length;
+  $('pending').textContent=jobs.length-completed;
+  $('finished').textContent=completed;
+  $('total').textContent=jobs.length;
+  const q=query.value.trim().toLowerCase();
+  const fragment=document.createDocumentFragment();
+  for(const job of jobs){
+    if(filter && job.done!==(filter===2))continue;
+    const code='#'+String(job.id).padStart(4,'0');
+    if(![code,job.customer,job.issue].some(v=>v.toLowerCase().includes(q)))continue;
+    const el=document.createElement('article');
+    el.className='grid';
+    el.innerHTML='<div class="number"></div><div class="customer"></div><div class="issue"></div><span class="row pill"></span><div></div>';
+    const [number,customer,issue,status,action]=el.children;
+    number.textContent=code;
+    const date=document.createElement('small');
+    date.textContent=job.created_at.slice(0,10);
+    number.append(date);
+    customer.textContent=job.customer;
+    issue.textContent=job.issue;
+    status.textContent=job.done?'已完工':'待处理';
+    if(job.done){
+      status.classList.add('completed');
+      action.className='local wide';
+      action.textContent='—';
+    }else{
+      action.innerHTML='<button class="finish"><svg><use href="#tick"/></svg>标记完工</button>';
+      action.firstChild.onclick=async function(){
+        this.disabled=true;
+        try{
+          await request('/api/jobs/'+job.id+'/done',{method:'POST'});
+          job.done=true;
+          jobs.sort((a,b)=>a.done-b.done || b.id-a.id);
+          render();
+          notify('工单 '+code+' 已完工');
+        }catch(e){notify(e.message);this.disabled=false}
+      };
+    }
+    fragment.append(el);
+  }
+  list.replaceChildren(fragment);
+  if(!list.children.length){
+    list.innerHTML='<div class="empty"><svg><use href="#book"/></svg><strong></strong><p></p></div>';
+    list.querySelector('strong').textContent=q?'未找到匹配的工单':['还没有工单','暂无待处理工单','暂无已完工工单'][filter];
+    list.querySelector('p').textContent=q?'试试其他关键词或切换状态':filter?'可在「全部」中查看所有工单':'点击「新增工单」，记录第一笔维修';
+  }
+}
+tabs.forEach((t,i)=>t.onclick=()=>select(i));
+query.oninput=render;
+$('add').onclick=()=>{$('message').textContent='';modal.showModal()};
+$('cancel').onclick=$('close').onclick=()=>modal.close();
+$('form').onsubmit=async e=>{
+  e.preventDefault();
+  const data={customer:$('customer').value.trim(),issue:$('issue').value.trim()};
+  if(!data.customer || !data.issue){
+    $('message').textContent='请填写客户和故障描述';
+    return;
+  }
+  $('save').disabled=true;
+  try{
+    const job=await request('/api/jobs',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+    jobs.unshift(job);
+    $('form').reset();
+    modal.close();
+    query.value='';
+    select(0);
+    notify('工单已保存');
+  }catch(e){$('message').textContent=e.message}
+  finally{$('save').disabled=false}
+};
+async function reload(){
+  try{jobs=await request('/api/jobs');render()}
+  catch(e){notify(e.message)}
+}
+reload();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)reload()});
+</script>
+</html>

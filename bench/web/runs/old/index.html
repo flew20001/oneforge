@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>修理簿 · 维修工单</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f7fb;color:#19223a;font:14px/1.55 "Microsoft YaHei",sans-serif}
+main,header div{width:min(1080px,92%);margin:auto}header{background:white;border-bottom:1px solid #e6e8f0}
+header div,.line,.actions,button,a,.tabs{display:flex;align-items:center;gap:10px}header div{height:68px;font-size:19px;font-weight:bold}
+svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.8;flex:none}
+.brand{background:#5744df;color:white;padding:8px;width:36px;height:36px;border-radius:11px}
+small{margin-left:auto;font-size:13px;color:#667086;font-weight:400}small:before{content:"";display:inline-block;width:7px;height:7px;border-radius:8px;background:#20af86;margin-right:8px}
+.line{justify-content:space-between;flex-wrap:wrap}h1{font-size:30px;margin:0}.heading{margin:36px 0 24px}button,a,input,textarea{font:inherit;border-radius:10px;border:1px solid #dce0eb;background:white;color:inherit;padding:10px 16px;text-decoration:none}
+button,a{cursor:pointer;font-weight:600;justify-content:center}button:hover,a:hover{filter:brightness(.95)}button:disabled{opacity:.5;cursor:wait}
+:focus-visible{outline:3px solid #998afa;outline-offset:2px}.primary{background:#5744df;color:white;border-color:transparent;box-shadow:0 3px 8px #4436b421}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:24px}
+.stats div{position:relative;padding:20px 24px;background:var(--bg);color:var(--tone);border-radius:16px;overflow:hidden;font-weight:600}
+.stats svg{position:absolute;right:22px;top:26px;width:65px;height:65px;opacity:.24;transform:rotate(-12deg);stroke-width:1.4}
+strong{display:block;font:700 34px/1.2 Arial;margin-top:6px}
+section,dialog{background:white;border:1px solid #e6e8f0;border-radius:18px;box-shadow:0 6px 24px #23314c06}
+.tools{padding:20px 22px}.tabs{gap:4px}.tabs button{border:none;color:#69738a;padding:8px 14px}.tabs [aria-pressed=true]{color:#5542da;background:#efedff}
+.search{position:relative}.search svg{position:absolute;left:12px;top:12px;color:#818ba0}.search input{width:282px;padding-left:40px}
+.row{display:grid;grid-template-columns:1fr 1.6fr 4fr 1fr 110px;gap:16px;padding:18px 26px;align-items:center;border-top:1px solid #eff0f6;overflow-wrap:anywhere}
+.row span:last-child{text-align:right}.head{background:#f8f9fc;color:#69738a;font-size:13px;padding-block:11px}
+.num{font:14px monospace;color:#7163cc}.issue{white-space:pre-wrap}.badge{justify-self:start;padding:4px 10px;border-radius:20px;background:#fff4de;color:#955200;font-size:13px}.done{color:#087855;background:#dff8ee}.finish{padding:7px 9px;font-size:13px;color:#5542da}
+.empty{text-align:center;padding:38px 15px 54px;color:#727b91}.empty b{display:block;color:#28304a;font-size:18px;margin:10px 0 4px}.empty svg{width:150px;height:104px;stroke:none}
+dialog{width:min(440px,94%);padding:24px;color:inherit}dialog::backdrop{background:#16204366}h2{margin:0 0 20px}form label{display:block;margin:14px 0;font-weight:bold}form input,textarea{display:block;margin-top:7px;width:100%;font-weight:400;resize:vertical}.actions{justify-content:end}
+#notice{color:#ad3415;overflow-wrap:anywhere}#notice button{display:inline;margin-left:12px}#message{color:#ad3415}#question{overflow-wrap:anywhere}
+@media(max-width:760px){
+header div{height:58px}.heading{margin:20px 0 16px;gap:15px}h1{font-size:24px}.heading .actions{width:100%}.actions>*{flex:1;padding:10px 5px}
+.stats{gap:8px;margin-bottom:16px}.stats div{padding:13px 10px;font-size:13px;border-radius:12px}.stats svg{width:32px;height:32px;right:5px;top:38px}strong{font-size:26px}
+.tools{padding:13px;gap:12px}.tabs,.search,.search input{width:100%}.tabs button{flex:1;padding:8px 2px}
+.head{display:none}.row:not(.head){padding:16px;grid-template-columns:auto minmax(0,1fr) auto;gap:10px}.num{grid-area:1/1}.issue{grid-area:2/1/3/4}.badge{grid-area:1/3}.finish{grid-area:3/1/4/4;justify-self:end;padding:10px 15px}.empty{padding-top:18px}
+}
+</style>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+<symbol id="list" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="18" rx="3"/><path d="M9 4V2h6v2M8 10h8M8 15h6"/></symbol>
+<symbol id="time" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol></svg>
+<header><div><svg class="brand" viewBox="0 0 24 24"><path d="M21 7a6 6 0 0 1-8 7l-7 7a3 3 0 0 1-4-4l7-7a6 6 0 0 1 7-8l-4 4 1 3 3 1z"/></svg>修理簿<small>本地工作台</small></div></header>
+<main>
+<div class="line heading"><h1>维修工单</h1><div class="actions">
+<a href="/open.csv" download><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>导出未完工 CSV</a>
+<button class="primary" id="add"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>新增工单</button></div></div>
+<div class="stats">
+<div style="--bg:#ebe9ff;--tone:#5441ca"><svg><use href="#list"/></svg>工单总数<strong>–</strong></div>
+<div style="--bg:#fff0d9;--tone:#a95a00"><svg><use href="#time"/></svg>待完工<strong>–</strong></div>
+<div style="--bg:#dbf5ee;--tone:#057760"><svg><use href="#check"/></svg>已完工<strong>–</strong></div>
+</div>
+<p id="notice" role="alert"></p>
+<section><div class="line tools"><div class="tabs"><button aria-pressed="true">全部</button><button>待完工</button><button>已完工</button></div>
+<label class="search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="search" placeholder="搜索客户、故障或工单号" aria-label="搜索工单"></label></div>
+<div class="row head"><span>工单号</span><span>客户</span><span>故障说明</span><span>状态</span><span>操作</span></div>
+<div id="rows" aria-live="polite">正在读取工单…</div></section></main>
+<template id="blank"><div class="empty">
+<svg viewBox="0 0 150 104" aria-hidden="true"><ellipse cx="75" cy="91" rx="60" ry="7" fill="#eeecfc"/>
+<path fill="#eae7ff" d="M25 47Q30 8 82 10T125 74H25Z"/>
+<path d="M43 64 34 30m57 32 14-31" stroke="#8578e5" stroke-width="9"/><path d="m98 24 4 10 11-4" stroke="#8578e5" stroke-width="7"/>
+<rect x="53" y="16" width="40" height="52" rx="5" fill="#fff" stroke="#aaa1ef" stroke-width="3" transform="rotate(10 73 42)"/>
+<path stroke="#2ec599" stroke-width="4" d="m68 33 5 6 11-10"/>
+<rect x="24" y="49" width="102" height="41" rx="7" fill="#5946d4"/><rect x="22" y="47" width="106" height="17" rx="6" fill="#9385fe"/>
+<path stroke="#ffcf63" stroke-width="8" d="M45 61v7m60-7v7"/><path stroke="#f8b33a" stroke-width="3" d="M18 20v10m-5-5h10M128 13v6m-3-3h6"/></svg>
+<b></b><span></span></div></template>
+<dialog aria-labelledby="title"><form>
+<h2 id="title"></h2><div id="fields"><label>客户<input required maxlength="80" id="customer" placeholder="姓名或单位名称"></label>
+<label>故障说明<textarea required rows="4" maxlength="1000" id="issue" placeholder="请描述要维修的设备和故障"></textarea></label></div>
+<p id="question"></p><p role="alert" id="message"></p>
+<div class="actions"><button type="button" id="cancel">取消</button><button class="primary" id="save"></button></div>
+</form></dialog>
+<script>
+const $=s=>document.querySelector(s), rows=$('#rows'),search=$('#search'),dlg=$('dialog'),form=$('form')
+let jobs=[],tab=0,target=null,loaded=false
+function render(){
+ if(!loaded)return
+ const closed=jobs.filter(j=>j.done).length
+ document.querySelectorAll('strong').forEach((el,i)=>el.textContent=[jobs.length,jobs.length-closed,closed][i])
+ document.querySelectorAll('.tabs button').forEach((el,i)=>el.setAttribute('aria-pressed',i===tab))
+ rows.replaceChildren()
+ const query=search.value.trim().toLowerCase()
+ for(const j of jobs){
+  const num='#'+String(j.id).padStart(4,'0')
+  if((tab && j.done!==(tab===2))||![num,j.customer,j.issue].some(v=>v.toLowerCase().includes(query)))continue
+  const row=document.createElement('div')
+  row.className='row'
+  row.innerHTML='<span class="num"></span><b></b><span class="issue"></span><span class="badge"></span>'
+  ;[num,j.customer,j.issue,j.done?'已完工':'待完工'].forEach((v,i)=>row.children[i].textContent=v)
+  if(j.done)row.lastChild.classList.add('done')
+  else{
+   const btn=document.createElement('button')
+   btn.textContent='标记完工';btn.className='finish';btn.onclick=()=>edit(j);row.append(btn)
+  }
+  rows.append(row)
+ }
+ if(!rows.children.length){
+  const empty=$('#blank').content.cloneNode(true)
+  empty.querySelector('b').textContent=jobs.length?'没有匹配的工单':'还没有维修工单'
+  empty.querySelector('span').textContent=jobs.length?'试试其他关键词或切换状态':'点击「新增工单」，记录第一笔维修'
+  rows.append(empty)
+ }
+}
+async function request(path,params){
+ const res=await fetch(path,params),data=await res.json()
+ if(!res.ok)throw Error(data.error)
+ return data
+}
+async function load(){
+ $('#notice').replaceChildren();$('#add').disabled=true
+ try{jobs=await request('/api/jobs');loaded=true;render();$('#add').disabled=false}
+ catch{rows.replaceChildren();$('#notice').innerHTML='读取失败，请检查本地服务。<button>重试</button>';$('#notice button').onclick=load}
+}
+function edit(j){
+ target=j;form.reset();$('#message').textContent=''
+ $('#fields').hidden=!!j;$('#customer').disabled=$('#issue').disabled=!!j
+ $('#title').textContent=j?'标记完工':'新增工单'
+ $('#question').textContent=j?'确认将「'+j.customer+'」的工单 #'+j.id+' 标为已完工？此操作无法撤销。':''
+ $('#save').textContent=j?'确认完工':'保存工单'
+ dlg.showModal()
+}
+$('#add').onclick=()=>edit(null);$('#cancel').onclick=()=>dlg.close()
+dlg.oncancel=e=>{if($('#save').disabled)e.preventDefault()}
+form.onsubmit=async e=>{
+ e.preventDefault()
+ $('#save').disabled=$('#cancel').disabled=true
+ try{
+  const result=await request(target?'/api/jobs/'+target.id+'/done':'/api/jobs',{method:'POST',headers:{'Content-Type':'application/json'},body:target?null:JSON.stringify({customer:$('#customer').value,issue:$('#issue').value})})
+  if(target)Object.assign(target,result)
+  else{jobs.unshift(result);tab=0;search.value=''}
+  dlg.close();render()
+ }catch(e){$('#message').textContent=e instanceof TypeError?'连接失败，请检查服务并刷新核对工单':e.message}
+ finally{$('#save').disabled=$('#cancel').disabled=false}
+}
+document.querySelectorAll('.tabs button').forEach((el,i)=>el.onclick=()=>{tab=i;render()})
+search.oninput=render;load()
+</script></html>

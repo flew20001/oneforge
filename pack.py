@@ -11,7 +11,8 @@ assert json.loads((plugin/".codex-plugin/plugin.json").read_text())["version"] =
 dist = Path("dist")
 dist.mkdir(exist_ok=True)
 files = [skill / name for name in ["SKILL.md", "agents/openai.yaml", "references/journeys.md",
-                                     "scripts/forge.py", "scripts/report.py"]]
+                                     "references/browser.md", "scripts/forge.py", "scripts/report.py",
+                                     "scripts/session.py", "scripts/oneforge_web.py"]]
 meta = [Path(".agents/plugins/marketplace.json"),plugin/"plugin.json",plugin/".codex-plugin/plugin.json"]
 checksums = []
 for kind, base, sources in [("skill",skill.parent,files),("codex",Path("."),meta+files)]:

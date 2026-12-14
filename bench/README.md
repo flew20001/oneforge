@@ -1,4 +1,6 @@
-# OneForge pilot · December 2026
+# OneForge 0.1 pilot · December 2026
+
+[Read the 0.2 web app and handoff trial](web/README.md).
 
 **Both initial builds passed all 51 functional checks across two tasks.** We found a missed data-loss case outside that suite. The first OneForge booking implementation could delete a row belonging to an unrelated database with a similarly named table. That case now informs the pre-delivery review.
 
@@ -39,7 +41,7 @@ We added the fresh review section and HTML reporting to the draft skill, then re
 
 ## Reproduce
 
-Review the [snapshots and raw JSON](runs) before executing anything. These are benchmark fixtures with known bugs. Never use them on real data. The two CSV builds are `merge-a` (plain) and `merge-b` (draft skill). Room suffixes 1 and 2 are turns in the same conversation. `revised` uses the released workflow. Only the CLI entry scripts were captured.
+Review the [snapshots and raw JSON](runs) before executing anything. These are benchmark fixtures with known bugs. Never use them on real data. The two CSV builds are `merge-a` (plain) and `merge-b` (draft skill). Room suffixes 1 and 2 are turns in the same conversation. `revised` uses the 0.1.0 release workflow. Only the CLI entry scripts were captured.
 
 From the checkout root, run `python bench/replay.py` in a disposable test environment. It executes the saved programs with synthetic data and compares the new scorecards to the archived ones, including expected failures. It does not replay model generation. Concurrent tests may vary by platform or scheduling.
 
