@@ -1,6 +1,6 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "oneforge",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Build software from a short brief and verify critical user journeys with local checks."
 }

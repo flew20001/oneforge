@@ -30,6 +30,9 @@ def render(plan, current):
             <h2>{escape(point['summary'])}</h2>
             {f'<ul>{choices}</ul>' if choices else ''}
             <div><small>NEXT</small> {escape(point['next'])}</div></aside>"""
+    external = "".join(f"<li>{escape(x)}</li>" for x in plan.get("external_review", []))
+    if external:
+        handoff += f"<aside><h2>Before deployment · outside local checks</h2><ul>{external}</ul></aside>"
     page = f"""<!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">

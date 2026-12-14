@@ -45,6 +45,8 @@ def status(plan):
         print(f'{state.upper():8} {key} | {item["goal"]}')
     for assumption in plan["assumptions"]:
         print(f"Assumed  {assumption}")
+    for item in plan.get("external_review", []):
+        print("Outside local checks |", item)
     print(f'{passed}/{len(plan["checks"])} current | {current[:12]}')
     return 0 if passed == len(plan["checks"]) else 1
 
@@ -97,6 +99,15 @@ def verify(plan, args):
 
 
 def execute(args):
+    if args.action == "brief":
+        from brief import draft
+        plan = draft(args.text, args.profile, args.tenancy, args.omit, args.check)
+        if args.apply:
+            if PLAN.exists():
+                raise ValueError("Existing plan. Use resume or add.")
+            save(plan)
+        print(json.dumps(plan, indent=2))
+        return 0
     if args.action == "init":
         if PLAN.exists():
             raise ValueError("Existing plan. Use status or add.")
@@ -144,6 +155,14 @@ def main():
         p = sub.add_parser(action)
         p.add_argument("--check", action="append", required=True, metavar="ID=GOAL")
         p.add_argument("--assume", action="append", default=[])
+    from brief import PROFILES
+    p = sub.add_parser("brief", help="Preview goals from a sanitized brief. Use --apply to initialize.")
+    p.add_argument("text")
+    p.add_argument("--profile", choices=["auto", *PROFILES], default="auto")
+    p.add_argument("--tenancy", choices=["auto", "single", "shared"], default="auto")
+    p.add_argument("--omit", action="append", default=[], metavar="ID")
+    p.add_argument("--check", action="append", default=[], metavar="ID=GOAL")
+    p.add_argument("--apply", action="store_true")
     sub.add_parser("status")
     sub.add_parser("report")
     p = sub.add_parser("checkpoint")
@@ -162,7 +181,7 @@ def main():
     args = parser.parse_args()
     if linked(STATE) or linked(PLAN):
         raise ValueError("Linked ledger paths are unsupported")
-    if args.action in ("status", "resume"):
+    if args.action in ("status", "resume") or (args.action == "brief" and not args.apply):
         return execute(args)
     with writer():
         return execute(args)
