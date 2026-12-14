@@ -2,6 +2,8 @@
 
 把一句需求交给现有的编程助手。OneForge 引导它写出可运行的项目、验证核心流程、检查失败时数据是否完好，并交付本地验收报告。
 
+**已经有网页应用了？** [查看单页测试报告样例](https://github.com/flew20001/oneforge-check/blob/main/examples/lesson-progress.pdf)，或[申请 OneForge Check 10 美元试单](https://oneforge-check.pointycamel8.chatgpt.site/#pilot)。我们用 Chromium 在桌面和手机两种宽度下检查一条最多五步的流程，提供截图和发现问题时的复现步骤。
+
 [下载 v0.4.1](https://github.com/flew20001/oneforge/releases/tag/v0.4.1) · [实验和原始结果](../bench/README.md) · [English](../README.md)
 
 ## 0.4.1 发布与小任务对照

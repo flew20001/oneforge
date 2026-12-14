@@ -6,6 +6,8 @@
 
 OneForge is a Codex plugin and a portable skill for coding agents. It turns a brief into acceptance checks, helps the agent test a working product, and saves enough context to pick up the job in a fresh chat. A local Python helper lists the files that changed and the checks that need to run again.
 
+**Already have a web app?** [See a one-page QA report](https://github.com/flew20001/oneforge-check/blob/main/examples/lesson-progress.pdf) from a fictional learning app, or [request a $10 OneForge Check pilot](https://oneforge-check.pointycamel8.chatgpt.site/#pilot). We check one workflow of up to five steps in Chromium at desktop and phone widths, with screenshots and steps to reproduce any findings.
+
 ## Eight paired small tasks
 
 Both groups passed 88/88 hidden inputs. The tests caught 39/40 simple faults without OneForge and 40/40 with it. In a follow-up with realistic rule changes, they caught 31/32 without and 29/32 with it. No consistent advantage emerged. [Read the limitations and replay all 16 GPT-6.2 Sol submissions](bench/short/README.md).
