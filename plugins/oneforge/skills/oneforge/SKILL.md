@@ -13,6 +13,10 @@ Inspect the project, its instructions and existing work. If it contains .oneforg
 
 Define small, stable acceptance IDs for the user's goals. For the riskiest flow, specify a starting state, action and observable result, plus what must remain unchanged on rejection. Include a recovery or restart when persistence matters. See [journeys](references/journeys.md) when selecting edge cases. Keep unrequested features out.
 
+## Interacting workflows
+
+For a product with shared persistent state across modules, read [stateful systems](references/stateful.md) before coding. Map transitions, failure invariants and interactions across the contract. Design the storage and transaction boundaries around these. Use concrete cross-module checks, including a rejection with no side effects. For concurrent operations use distinct clients and assert the final state. The bundled oneforge_trials.py provides coordinated races, unchanged-state assertions and seeded comparison with a reference model.
+
 ## Work from the outside in
 
 Build a thin working path from the actual entry point through storage to a visible result, then cover the remaining requirements. Respect the project's stack. For a UI, implement usable empty, busy, error and populated states where relevant, keyboard access and a responsive layout. When a browser is available, exercise real controls at phone and desktop widths, then refresh to verify persistence. See [browser journeys](references/browser.md) for the optional local Playwright helper. Use synthetic data in a disposable environment.
