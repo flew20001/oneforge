@@ -17,6 +17,10 @@ Define small, stable acceptance IDs for the user's goals. For the riskiest flow,
 
 For a product with shared persistent state across modules, read [stateful systems](references/stateful.md) before coding. Map transitions, failure invariants and interactions across the contract. Design the storage and transaction boundaries around these. Use concrete cross-module checks, including a rejection with no side effects. For concurrent operations use distinct clients and assert the final state. The bundled oneforge_trials.py provides coordinated races, unchanged-state assertions and seeded comparison with a reference model.
 
+## Latency and scale
+
+For performance targets, establish a repeatable failing workload first. Distinguish edits affecting the measured result from edits outside it. Test hot and cold paths, deep and broad data, and repeated work after a single change. Separate the cost of invalidation, rebuilding data, evaluation and I/O. Aim to update the smallest affected region. Prove equivalence to a simple reference under random edits, reversals, structural changes, and a second workload shape. Measure the final shipped entry point and record both correctness and elapsed time. For bounded local subprocess benchmarks see [timing](references/timing.md).
+
 ## Work from the outside in
 
 Build a thin working path from the actual entry point through storage to a visible result, then cover the remaining requirements. Respect the project's stack. For a UI, implement usable empty, busy, error and populated states where relevant, keyboard access and a responsive layout. When a browser is available, exercise real controls at phone and desktop widths, then refresh to verify persistence. See [browser journeys](references/browser.md) for the optional local Playwright helper. Use synthetic data in a disposable environment.

@@ -1,0 +1,33 @@
+{
+  "plain": {
+    "outside": {
+      "status": "pass",
+      "seconds": 0.219,
+      "complete_pairs": 1500
+    },
+    "inside": {
+      "status": "timeout",
+      "budget": 12
+    }
+  },
+  "previous": {
+    "outside": {
+      "status": "timeout",
+      "budget": 12
+    },
+    "inside": {
+      "status": "timeout",
+      "budget": 12
+    }
+  },
+  "candidate": {
+    "outside": {
+      "status": "timeout",
+      "budget": 12
+    },
+    "inside": {
+      "status": "timeout",
+      "budget": 12
+    }
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "passed": 100,
+  "total": 100,
+  "checks": {
+    "isolated": {
+      "unknown tenant": true,
+      "missing label": true,
+      "viewer write": true,
+      "clerk permissions": true,
+      "authorize before replay": true,
+      "clerk workflow": true,
+      "viewer read": true,
+      "hidden records": true,
+      "tenant scoped keys": true,
+      "isolated clock and totals": true
+    },
+    "validation": {
+      "empty and malformed": true,
+      "key required": true,
+      "unknown fields": true,
+      "strict integer": true,
+      "identifier grammar": true,
+      "repeated line": true,
+      "discount domain": true,
+      "clock types": true,
+      "page limits": true,
+      "no side effects": true
+    },
+    "replay": {
+      "reordered object": true,
+      "payload mismatch": true,
+      "route mismatch": true,
+      "failed key reusable": true,
+      "array order matters": true,
+      "boolean not one": true,
+      "snapshot after ship": true,
+      "restart replay": true,
+      "no replay event": true,
+      "id never reused": true
+    },
+    "allocation": {
+      "expiry immutable": true,
+      "atomic reservation": true,
+      "ineligible lots": true,
+      "post projection": true,
+      "FEFO ties": true,
+      "same SKU split": true,
+      "held cannot move": true,
+      "move free": true,
+      "sorted physical stock": true,
+      "move validation": true
+    },
+    "lifecycle": {
+      "reject repeated line": true,
+      "unknown rolls back": true,
+      "overdraw rolls back": true,
+      "ship allocation order": true,
+      "return open forbidden": true,
+      "cancel remaining": true,
+      "terminal immutable": true,
+      "reverse shipment": true,
+      "cross lot unwind": true,
+      "return atomically": true
+    },
+    "money": {
+      "largest remainder": true,
+      "tie by id": true,
+      "partial floor": true,
+      "exact final cent": true,
+      "unwind tail": true,
+      "successive refunds": true,
+      "aggregate net": true,
+      "CSV projection": true,
+      "free goods": true,
+      "large cents": true
+    },
+    "clocks": {
+      "before boundary": true,
+      "expiry order": true,
+      "event ticks": true,
+      "no double expiry": true,
+      "monotonic": true,
+      "stale replay": true,
+      "late ship blocked": true,
+      "expired return": true,
+      "expired stock blocked": true,
+      "past deadline": true
+    },
+    "outbox": {
+      "paged history": true,
+      "ordered leases": true,
+      "same worker exclusion": true,
+      "other worker excluded": true,
+      "ack once": true,
+      "lease exact deadline": true,
+      "reclaim after restart": true,
+      "fencing": true,
+      "old response replay": true,
+      "history survives": true
+    },
+    "races": {
+      "single receipt": true,
+      "one reservation": true,
+      "no oversell": true,
+      "ship retry": true,
+      "cancel vs fulfill": true,
+      "single return": true,
+      "physical conservation": true,
+      "conflicting retries": true,
+      "concurrent claims": true,
+      "gapless commit log": true
+    },
+    "traces": {
+      "seed 0": true,
+      "seed 1": true,
+      "seed 2": true,
+      "seed 3": true,
+      "seed 4": true,
+      "seed 5": true,
+      "seed 6": true,
+      "seed 7": true,
+      "seed 8": true,
+      "seed 9": true
+    }
+  },
+  "diagnostics": {}
+}

@@ -1,0 +1,18 @@
+{
+  "passed": 10,
+  "total": 10,
+  "checks": {
+    "1200 lines and exact allocation": true,
+    "last line fails atomically": true,
+    "bulk reversal": true,
+    "120 competing writes": true,
+    "120 automatic transitions": true,
+    "241 events across pages": true,
+    "parallel delivery": true,
+    "large equal remainders": true,
+    "last cent pending": true,
+    "exact cent refunded": true
+  },
+  "unreached": 0,
+  "diagnostics": {}
+}

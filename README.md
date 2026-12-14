@@ -2,7 +2,7 @@
 
 **Describe the software once. Get a runnable project and a report showing what actually passed.**
 
-[Download v0.2.0](https://github.com/flew20001/oneforge/releases/tag/v0.2.0) · [中文说明](docs/zh.md) · [Web trial](bench/web/README.md) · [CLI trial](bench/README.md)
+[Download v0.3.0](https://github.com/flew20001/oneforge/releases/tag/v0.3.0) · [中文说明](docs/zh.md) · [RelayOps](bench/relay/README.md) · [GridShift](bench/grid/README.md) · [Web trial](bench/web/README.md) · [CLI trial](bench/README.md)
 
 OneForge is a Codex plugin and a portable skill for coding agents. It turns a brief into acceptance checks, helps the agent test a working product, and saves enough context to pick up the job in a fresh chat. A local Python helper lists the files that changed and the checks that need to run again.
 
@@ -12,7 +12,20 @@ OneForge is a Codex plugin and a portable skill for coding agents. It turns a br
 
 The screenshot shows two groups of agent-authored checks. A separate black-box suite evaluated the resulting software. [Both versions passed all 19 CSV checks](bench/README.md).
 
-## New in 0.2
+## New in 0.3 · Test interacting workflows
+
+When several actions update the same data, follow the state across the whole sequence. What happens when a batch is rejected at the last step, two clients submit competing writes or an old request is retried after restart?
+
+- `unchanged` checks both rejection and the state before and after the operation.
+- `race` starts independent client calls together. Check their combined result and the final state.
+- `explore` compares the product with a reference model after each step and identifies the failing seed and step number.
+- `measure` puts a wall-clock budget around a direct child process, including blocked standard input. [Timing guide](plugins/oneforge/skills/oneforge/references/timing.md)
+
+**What improved?** The initial builds tied on all 100 order-service checks and all 60 spreadsheet checks. In an extra experiment the native app's own tests caught 9 of 12 injected response defects, 0.2 caught 11 and the 0.3 candidate caught 12. The native workbook handled unrelated edits faster in a separate aggregate test. With the bottleneck specified, both sessions repaired the same native app. The plugin-assisted repair used 20.7% less median time on one specific workload. [See the original performance results and paired repair](bench/grid/README.md).
+
+See [the workflow and helper examples](plugins/oneforge/skills/oneforge/references/stateful.md). The [100-point RelayOps pilot](bench/relay/README.md) includes all three submissions, a repeat run and a separate volume diagnostic. [Download the interactive scorecard](https://github.com/flew20001/oneforge/releases/download/v0.3.0/oneforge-trial-0.3.0.html) and open the file locally.
+
+## Continue work across sessions
 
 - **Resume in another conversation.** Save the last milestone, decisions and next step. Compare file paths and contents at handoff, even in a folder without Git.
 - **Rerun reviewed checks.** Review a set of local scripts once per snapshot. A change in the source tree stops the suite. Concurrent writers cannot overwrite a running check.
@@ -25,15 +38,15 @@ The screenshot shows two groups of agent-authored checks. A separate black-box s
 Use a recent Codex CLI with support for `codex plugin add`. The local tool needs Python 3.10+ and file and terminal access. The core requires no third-party packages or separate OneForge account. Browser checks additionally need Playwright and a compatible browser. The host model still uses its own allowance.
 
 ```sh
-codex plugin marketplace add flew20001/oneforge --ref v0.2.0
+codex plugin marketplace add flew20001/oneforge --ref v0.3.0
 codex plugin add oneforge@oneforge-lab
 ```
 
-Start a fresh session in an empty project and mention OneForge in the request. If your CLI cannot load Git marketplaces, [download the Codex zip](https://github.com/flew20001/oneforge/releases/download/v0.2.0/oneforge-codex-0.2.0.zip), extract it, run `codex plugin marketplace add .` from the extracted root, then run the second command above.
+Start a fresh session in an empty project and mention OneForge in the request. If your CLI cannot load Git marketplaces, [download the Codex zip](https://github.com/flew20001/oneforge/releases/download/v0.3.0/oneforge-codex-0.3.0.zip), extract it, run `codex plugin marketplace add .` from the extracted root, then run the second command above.
 
 ## Install in DeepSeek Harness
 
-Extract the [skill zip](https://github.com/flew20001/oneforge/releases/download/v0.2.0/oneforge-skill-0.2.0.zip) into your project's `.dsh/skills/` folder so the file is at `.dsh/skills/oneforge/SKILL.md`. Open that project and ask the agent to use OneForge. Requires the [filesystem skill provider](https://github.com/deepseek-ai/deepseek-harness/tree/bb6cdc38265d7e445b9ae6e18ff025cc918a9b87/packages/skill/skill-filesystem). Provider discovery and loading were tested locally. Model execution was tested in Codex only.
+Extract the [skill zip](https://github.com/flew20001/oneforge/releases/download/v0.3.0/oneforge-skill-0.3.0.zip) into your project's `.dsh/skills/` folder so the file is at `.dsh/skills/oneforge/SKILL.md`. Open that project and ask the agent to use OneForge. Requires the [filesystem skill provider](https://github.com/deepseek-ai/deepseek-harness/tree/bb6cdc38265d7e445b9ae6e18ff025cc918a9b87/packages/skill/skill-filesystem). Provider discovery and loading were tested locally. Model execution was tested in Codex only.
 
 ## What you get
 

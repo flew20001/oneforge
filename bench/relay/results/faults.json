@@ -1,0 +1,47 @@
+{
+  "plain": {
+    "clean": "passed",
+    "available": "detected",
+    "lot": "missed",
+    "discount": "detected",
+    "refund": "detected",
+    "partial": "missed",
+    "remaining": "missed",
+    "csv": "detected",
+    "sequence": "detected",
+    "timestamp": "detected",
+    "deadline": "detected",
+    "attempt": "detected",
+    "summary": "detected"
+  },
+  "previous": {
+    "clean": "passed",
+    "available": "detected",
+    "lot": "detected",
+    "discount": "detected",
+    "refund": "detected",
+    "partial": "detected",
+    "remaining": "missed",
+    "csv": "detected",
+    "sequence": "detected",
+    "timestamp": "detected",
+    "deadline": "detected",
+    "attempt": "detected",
+    "summary": "detected"
+  },
+  "candidate": {
+    "clean": "passed",
+    "available": "detected",
+    "lot": "detected",
+    "discount": "detected",
+    "refund": "detected",
+    "partial": "detected",
+    "remaining": "detected",
+    "csv": "detected",
+    "sequence": "detected",
+    "timestamp": "detected",
+    "deadline": "detected",
+    "attempt": "detected",
+    "summary": "detected"
+  }
+}

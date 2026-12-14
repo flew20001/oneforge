@@ -2,7 +2,7 @@
 
 把一句需求交给现有的编程助手。OneForge 引导它写出可运行的项目、验证核心流程、检查失败时数据是否完好，并交付本地验收报告。
 
-[下载 v0.2.0](https://github.com/flew20001/oneforge/releases/tag/v0.2.0) · [实验和原始结果](../bench/README.md) · [English](../README.md)
+[下载 v0.3.0](https://github.com/flew20001/oneforge/releases/tag/v0.3.0) · [实验和原始结果](../bench/README.md) · [English](../README.md)
 
 ## 安装
 
@@ -11,13 +11,23 @@
 **Codex** 支持插件命令的版本可以运行
 
 ```sh
-codex plugin marketplace add flew20001/oneforge --ref v0.2.0
+codex plugin marketplace add flew20001/oneforge --ref v0.3.0
 codex plugin add oneforge@oneforge-lab
 ```
 
 也可以下载 Codex 压缩包，解压后在根目录运行 `codex plugin marketplace add .`，再运行第二行。开一个新会话。
 
 **DeepSeek Harness** 下载 Skill 压缩包，解压到目标项目下的 `.dsh/skills/`。确认存在 `.dsh/skills/oneforge/SKILL.md`，再打开项目。已验证本地文件系统技能提供程序能发现并加载它，尚未用 DeepSeek 模型跑完整生成流程。
+
+## 0.3 版新增能力
+
+有多个用户或多个模块同时改动数据时，助手可以调用三项本地测试工具。它们分别检查失败后数据是否原样保留、并发操作后最终结果是否正确，以及一系列操作从哪一步开始偏离预期。随机流程的失败信息会给出种子和步骤编号，方便复现。
+
+新版还提供独立计时工具，把启动、输入、计算和退出都计入时间。它只停止直接启动的进程，适用于受信任、有界输入输出的本地程序。
+
+两套项目的原始功能分数均打平。在 12 个额外植入的响应错误中，原生组自带的测试发现了 9 个，0.2 版发现了 11 个，0.3 候选版发现了 12 个。整列求和压力测试中，原生组在汇总区外编辑时更快。随后用同一份原生代码做修复对比，两组都解决了超时。汇总范围内连续 1,500 次编辑和读取，新版辅助修复的程序耗时中位数低 20.7%，范围外几乎没有差别。每组只独立生成一次，结论限于这些样本。
+
+[电子表格与性能优化对比](../bench/grid/README.md) · [订单履约实验与原始记录](../bench/relay/README.md) · [下载离线交互报告](https://github.com/flew20001/oneforge/releases/download/v0.3.0/oneforge-trial-0.3.0.html)
 
 ## 给它一句话
 

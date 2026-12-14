@@ -1,0 +1,26 @@
+{
+  "tuned-native": {
+    "outside": {
+      "status": "pass",
+      "seconds": 0.219,
+      "complete_pairs": 1500
+    },
+    "inside": {
+      "status": "pass",
+      "seconds": 0.297,
+      "complete_pairs": 1500
+    }
+  },
+  "tuned-plugin": {
+    "outside": {
+      "status": "pass",
+      "seconds": 0.219,
+      "complete_pairs": 1500
+    },
+    "inside": {
+      "status": "pass",
+      "seconds": 0.234,
+      "complete_pairs": 1500
+    }
+  }
+}

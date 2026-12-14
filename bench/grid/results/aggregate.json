@@ -1,0 +1,38 @@
+{
+  "plain": {
+    "outside": {
+      "status": "pass",
+      "seconds": 0.219,
+      "complete_pairs": 1500
+    },
+    "inside": {
+      "status": "timeout",
+      "seconds": 12,
+      "complete_pairs": 1311
+    }
+  },
+  "previous": {
+    "outside": {
+      "status": "timeout",
+      "seconds": 12,
+      "complete_pairs": 1311
+    },
+    "inside": {
+      "status": "timeout",
+      "seconds": 12,
+      "complete_pairs": 1311
+    }
+  },
+  "candidate": {
+    "outside": {
+      "status": "timeout",
+      "seconds": 12,
+      "complete_pairs": 1311
+    },
+    "inside": {
+      "status": "timeout",
+      "seconds": 12,
+      "complete_pairs": 1311
+    }
+  }
+}

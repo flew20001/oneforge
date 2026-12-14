@@ -2,10 +2,10 @@
 from pathlib import Path
 import json
 import os
-import subprocess
 import sys
 from tempfile import TemporaryDirectory
-import time
+sys.path.insert(0,str(Path(__file__).resolve().parents[2]/'plugins/oneforge/skills/oneforge/scripts'))
+from oneforge_budget import measure
 
 
 def run(group, inside):
@@ -24,15 +24,11 @@ def run(group, inside):
     stream="".join(json.dumps(c)+"\n" for c in commands)
     app=Path(__file__).resolve().parent/"runs"/group/"app.py"
     with TemporaryDirectory() as td:
-        started=time.monotonic()
         try:
-            p=subprocess.run([sys.executable,"-B",str(app)],cwd=td,input=stream,
-                             capture_output=True,encoding="utf-8",timeout=12,
-                             env={**os.environ,"PYTHONUTF8":"1"})
-        except subprocess.TimeoutExpired as e:
-            prefix=(e.stdout or b"").splitlines()
-            return dict(status="timeout",seconds=12,complete_pairs=max(0,(len(prefix)-2)//2))
-        elapsed=time.monotonic()-started
+            p,elapsed=measure([sys.executable,"-B",str(app)],stream.encode(),seconds=12,
+                              cwd=td,env={**os.environ,"PYTHONUTF8":"1"})
+        except TimeoutError:
+            return dict(status="timeout",budget=12)
     try:
         output=[json.loads(v) for v in p.stdout.splitlines()]
     except ValueError:
@@ -42,14 +38,26 @@ def run(group, inside):
                 complete_pairs=max(0,(len(output)-2)//2))
 
 
-out=Path(sys.argv[1])
-if out.exists():
-    sys.exit("Choose a new output file")
-results={}
-for group in ("plain","previous","candidate"):
-    results[group]={}
-    for name in ("outside","inside"):
-        result=run(group,name=="inside")
-        print(group,name,result,flush=True)
-        results[group][name]=result
-        out.write_text(json.dumps(results,indent=2)+"\n",encoding="utf8")
+def main():
+    out=Path(sys.argv[1])
+    if out.exists():
+        sys.exit("Choose a new output file")
+    groups = ("tuned-native","tuned-plugin") if "--tuned" in sys.argv[2:] else ("plain","previous","candidate")
+    rounds = 8 if "--series" in sys.argv[2:] else 1
+    if rounds > 1 and "--tuned" not in sys.argv[2:]:
+        sys.exit("Series requires --tuned")
+    data=[]
+    for index in range(rounds):
+        results={}
+        for group in (groups if index%2==0 else groups[::-1]):
+            results[group]={}
+            for name in ("outside","inside"):
+                result=run(group,name=="inside")
+                print(index+1,group,name,result,flush=True)
+                results[group][name]=result
+        data.append(results)
+        out.write_text(json.dumps(data if rounds>1 else data[0],indent=2)+"\n",encoding="utf8")
+
+
+if __name__=="__main__":
+    main()

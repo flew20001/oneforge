@@ -12,7 +12,7 @@ dist = Path("dist")
 dist.mkdir(exist_ok=True)
 files = [skill / name for name in ["SKILL.md", "agents/openai.yaml", "references/journeys.md",
                                      "references/browser.md", "references/stateful.md",
-                                     "scripts/oneforge_trials.py", "scripts/forge.py", "scripts/report.py",
+                                     "references/timing.md", "scripts/oneforge_budget.py", "scripts/oneforge_trials.py", "scripts/forge.py", "scripts/report.py",
                                      "scripts/session.py", "scripts/oneforge_web.py"]]
 meta = [Path(".agents/plugins/marketplace.json"),plugin/"plugin.json",plugin/".codex-plugin/plugin.json"]
 checksums = []
