@@ -2,7 +2,15 @@
 
 把一句需求交给现有的编程助手。OneForge 引导它写出可运行的项目、验证核心流程、检查失败时数据是否完好，并交付本地验收报告。
 
-[下载 v0.3.0](https://github.com/flew20001/oneforge/releases/tag/v0.3.0) · [实验和原始结果](../bench/README.md) · [English](../README.md)
+[下载 v0.4.0](https://github.com/flew20001/oneforge/releases/tag/v0.4.0) · [实验和原始结果](../bench/README.md) · [English](../README.md)
+
+## 0.4 版的一句话实验
+
+> 用 OneForge 帮我开发一个可以直接投入商业使用的多租户 SaaS CRM 系统。
+
+新版根据简短需求生成可修改的验收计划，覆盖 CRM、库存、预约和工单。多租户项目会加入成员权限与数据隔离。涉及商用时，验收报告会把本地测试和上线前仍需完成的工作分开列出。混合或否定需求可能误判，助手应结合上下文调整。
+
+原生组和插件组各做两次，四份交付在 20 项本地验收中都得了 100 分。没有测出功能分提升，也没有任何一份达到直接商用条件。额外实验中，原生组自带的测试发现 8/12 个模拟缺陷，插件组发现 11/12 个。这是探索性结果，不能据此推断整体开发能力提高了 25%。 [完整记录与复现方法](../bench/crm/README.md) · [官网演示](https://oneforge.pointycamel8.chatgpt.site/#trial) · [公开反馈表](https://github.com/flew20001/oneforge/issues/new?template=field-test.yml)
 
 ## 安装
 
@@ -11,7 +19,7 @@
 **Codex** 支持插件命令的版本可以运行
 
 ```sh
-codex plugin marketplace add flew20001/oneforge --ref v0.3.0
+codex plugin marketplace add flew20001/oneforge --ref v0.4.0
 codex plugin add oneforge@oneforge-lab
 ```
 

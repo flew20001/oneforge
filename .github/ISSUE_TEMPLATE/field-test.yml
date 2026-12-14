@@ -1,0 +1,53 @@
+name: OneForge field test
+description: Report your experience and what you would pay for. All responses are public.
+title: "[Field test] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please use fictional examples only. Omit client names, personal details, tokens, logs and private code.
+        This is product research. There is no purchase, payment or reservation.
+  - type: dropdown
+    id: host
+    attributes:
+      label: Which host did you try?
+      options:
+        - Codex
+        - DeepSeek Harness
+        - Another host
+        - I have only seen the example
+    validations:
+      required: true
+  - type: dropdown
+    id: outcome
+    attributes:
+      label: How far did you get?
+      options:
+        - I have not tried installing yet
+        - Installation failed
+        - Installed but did not finish a project
+        - Got a runnable project
+        - Got a runnable project and reviewed the report
+    validations:
+      required: true
+  - type: textarea
+    id: experience
+    attributes:
+      label: What were you building, and what helped or blocked you?
+      placeholder: Use a short fictional example.
+    validations:
+      required: true
+  - type: dropdown
+    id: interest
+    attributes:
+      label: Would you buy an optional pack of editable handoff reports and client checklists for a one-time $19?
+      options:
+        - Unsure
+        - "No"
+        - Only at a lower price
+        - Yes at $19
+        - Prefer not to answer
+  - type: textarea
+    id: value
+    attributes:
+      label: What would make this useful enough to pay for?

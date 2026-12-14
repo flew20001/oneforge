@@ -30,6 +30,10 @@ class BriefTests(unittest.TestCase):
             self.assertFalse(value["external_review"])
         self.assertFalse(list(self.root.iterdir()))
 
+    def test_chinese_boundaries(self):
+        self.assertEqual(json.loads(self.cli("brief", "做一个CRM系统"))["profile"], "crm")
+        self.assertEqual(json.loads(self.cli("brief", "export crmlogs"))["profile"], "general")
+
     def test_replacements_and_overrides(self):
         result = json.loads(self.cli("brief", "multi-tenant CRM", "--profile", "booking",
                                      "--tenancy", "single", "--omit", "conflict",

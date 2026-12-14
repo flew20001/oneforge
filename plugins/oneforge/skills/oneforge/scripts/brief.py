@@ -3,7 +3,7 @@ import re
 
 PROFILES = {
     "crm": (
-        r"\bcrm\b|客户关系|客户管理|销售管理",
+        r"(?<![a-z0-9_])crm(?![a-z0-9_])|客户关系|客户管理|销售管理",
         "Sales teams manage account relationships and priced opportunities.",
         {"accounts": "Create and revise a customer with a linked contact. Find it among unrelated records.",
          "pipeline": "Move a priced deal through the pipeline. Reconcile totals without double counting.",
@@ -27,7 +27,7 @@ PROFILES = {
                 {"journey": "Complete the primary task from a clean start and inspect the resulting output."})
 }
 SHARED = r"multi[ -]?tenan|多租户|多组织|多企业|多团队"
-DEPLOY = r"production|commercial|上线|商用|商业使用|生产环境"
+DEPLOY = r"production|commercial|上线|商用|商业使用|商业化|生产环境"
 
 
 def draft(text, profile="auto", tenancy="auto", omit=(), extra=()):

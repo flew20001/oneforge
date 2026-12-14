@@ -2,9 +2,28 @@
 
 **Describe the software once. Get a runnable project and a report showing what actually passed.**
 
-[Download v0.3.0](https://github.com/flew20001/oneforge/releases/tag/v0.3.0) · [中文说明](docs/zh.md) · [RelayOps](bench/relay/README.md) · [GridShift](bench/grid/README.md) · [Web trial](bench/web/README.md) · [CLI trial](bench/README.md)
+[Website and demo](https://oneforge.pointycamel8.chatgpt.site) · [CRM trial](bench/crm/README.md) · [Download v0.4.0](https://github.com/flew20001/oneforge/releases/tag/v0.4.0) · [中文说明](docs/zh.md) · [RelayOps](bench/relay/README.md) · [GridShift](bench/grid/README.md) · [Web trial](bench/web/README.md) · [CLI trial](bench/README.md)
 
 OneForge is a Codex plugin and a portable skill for coding agents. It turns a brief into acceptance checks, helps the agent test a working product, and saves enough context to pick up the job in a fresh chat. A local Python helper lists the files that changed and the checks that need to run again.
+
+## New in 0.4 · Preview an acceptance plan
+
+> Use OneForge to build a multi-tenant CRM for a small sales team.
+
+The agent gets suggested journeys for CRM, inventory, booking and help desk software. It checks them against your request, records assumptions and can replace or add goals. Shared workspaces add membership and isolation cases. Commercial briefs also call out external deployment work, separately from local passes. A template can misinterpret ambiguous, negative or mixed requests. Review its scope.
+
+**CRM trial.** Both groups scored 100/100 on local functionality and delivery. No build was ready to go live. In a separate exploratory check the generated tests caught 8/12 injected faults without OneForge and 11/12 with it. Two runs per group are insufficient to predict future results. [Read every result and replay the trial](bench/crm/README.md). [Watch the local build](https://oneforge.pointycamel8.chatgpt.site/#trial) or [inspect a synthetic delivery report](https://oneforge.pointycamel8.chatgpt.site/report.html).
+
+Try the planner in an empty directory with FORGE set as described below. The first command only prints JSON. The second initializes a new plan, refusing existing plans. It stores goals and assumptions instead of the original prompt.
+
+```text
+python FORGE brief "Build an inventory tool"
+python FORGE brief "Build an inventory tool" --check "returns=Process a returned item once" --apply
+```
+
+Use `--profile general`, `--tenancy single`, or `--omit ID` to override defaults. A later `report` is only as good as the tests behind it. [Tell us what worked or what you would pay for](https://github.com/flew20001/oneforge/issues/new?template=field-test.yml). Use fictional data. All responses are public.
+
+## Another example
 
 > Use OneForge to build an offline tool that merges order CSVs, keeps the most recent row per order and protects the last good export if a file is broken.
 
@@ -12,7 +31,7 @@ OneForge is a Codex plugin and a portable skill for coding agents. It turns a br
 
 The screenshot shows two groups of agent-authored checks. A separate black-box suite evaluated the resulting software. [Both versions passed all 19 CSV checks](bench/README.md).
 
-## New in 0.3 · Test interacting workflows
+## Test interacting workflows
 
 When several actions update the same data, follow the state across the whole sequence. What happens when a batch is rejected at the last step, two clients submit competing writes or an old request is retried after restart?
 
@@ -38,15 +57,15 @@ See [the workflow and helper examples](plugins/oneforge/skills/oneforge/referenc
 Use a recent Codex CLI with support for `codex plugin add`. The local tool needs Python 3.10+ and file and terminal access. The core requires no third-party packages or separate OneForge account. Browser checks additionally need Playwright and a compatible browser. The host model still uses its own allowance.
 
 ```sh
-codex plugin marketplace add flew20001/oneforge --ref v0.3.0
+codex plugin marketplace add flew20001/oneforge --ref v0.4.0
 codex plugin add oneforge@oneforge-lab
 ```
 
-Start a fresh session in an empty project and mention OneForge in the request. If your CLI cannot load Git marketplaces, [download the Codex zip](https://github.com/flew20001/oneforge/releases/download/v0.3.0/oneforge-codex-0.3.0.zip), extract it, run `codex plugin marketplace add .` from the extracted root, then run the second command above.
+Start a fresh session in an empty project and mention OneForge in the request. If your CLI cannot load Git marketplaces, [download the Codex zip](https://github.com/flew20001/oneforge/releases/download/v0.4.0/oneforge-codex-0.4.0.zip), extract it, run `codex plugin marketplace add .` from the extracted root, then run the second command above.
 
 ## Install in DeepSeek Harness
 
-Extract the [skill zip](https://github.com/flew20001/oneforge/releases/download/v0.3.0/oneforge-skill-0.3.0.zip) into your project's `.dsh/skills/` folder so the file is at `.dsh/skills/oneforge/SKILL.md`. Open that project and ask the agent to use OneForge. Requires the [filesystem skill provider](https://github.com/deepseek-ai/deepseek-harness/tree/bb6cdc38265d7e445b9ae6e18ff025cc918a9b87/packages/skill/skill-filesystem). Provider discovery and loading were tested locally. Model execution was tested in Codex only.
+Extract the [skill zip](https://github.com/flew20001/oneforge/releases/download/v0.4.0/oneforge-skill-0.4.0.zip) into your project's `.dsh/skills/` folder so the file is at `.dsh/skills/oneforge/SKILL.md`. Open that project and ask the agent to use OneForge. Requires the [filesystem skill provider](https://github.com/deepseek-ai/deepseek-harness/tree/bb6cdc38265d7e445b9ae6e18ff025cc918a9b87/packages/skill/skill-filesystem). Provider discovery and loading were tested locally. Model execution was tested in Codex only.
 
 ## What you get
 
