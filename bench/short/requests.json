@@ -1,0 +1,37 @@
+{
+  "common": "Build a small Python 3 CLI. python app.py reads one UTF-8 JSON value on stdin, prints only the JSON answer and exits zero, including for null. Inputs have stated types and shapes, integers may exceed 2^53. Include a short black-box test suite runnable with python check.py invoking app.py via subprocess from the project root, nonzero on failure. Standard library only.",
+  "tasks": [
+    [
+      "split",
+      "Split a bill [cents,weights] into integer shares in input order. Floor proportional shares then distribute leftover cents by descending fractional remainder, ties earlier first. Nonnegative integer inputs, positive sum of weights. Negative cents or weight, empty or zero-sum weights => null."
+    ],
+    [
+      "merge",
+      "Combine booking ranges [[start,end],...] into sorted nonoverlapping half-open ranges. Integer endpoints, including negatives. Merge overlaps but keep touching ranges separate. Drop zero-length ranges. Any reversed range => null."
+    ],
+    [
+      "cart",
+      "Checkout [prices,coupon] in cents. For every three items in descending price order the third is free. Subtract coupon from payable subtotal once, floor at zero, then add 7.5% tax rounded half up to a cent. Return integer total. Nonnegative integers only, any negative => null."
+    ],
+    [
+      "fifo",
+      "Compute remaining inventory cost from ordered [quantity,unitCost] rows. Positive integer quantities buy at nonnegative integer cost. Negative quantities sell oldest units first and ignore unitCost. Return total remaining cost. Zero quantity, negative purchase cost or any oversell => null."
+    ],
+    [
+      "route",
+      "Compute earliest arrival [start,legs] in integer minutes. Each leg [first,period,duration] departs at first then every period forever. Catch departures at the exact arrival time. Nonnegative integer times, positive period. Any invalid leg or negative start => null. Return final minute."
+    ],
+    [
+      "rank",
+      "Return dense leaderboard [[id,score,rank],...] from [[id,score],...] keeping each string ID’s highest integer score. Higher scores first, equal scores ordered by first appearance of ID, ranks 1,1,2. Scores may be negative. Any empty ID => null."
+    ],
+    [
+      "expiry",
+      "Process cache requests [ttl,[[time,key],...]] in given order. Return boolean list of hits. On miss store key until time+ttl exclusive. Hits do not extend expiry. Integer times nonnegative and nondecreasing, string keys, integer ttl >= 0. Invalid time order, negative time or ttl => null."
+    ],
+    [
+      "ledger",
+      "Reconcile [opening,events] to integer closing balance. Events [id,delta] have string IDs and signed integer amounts. Ignore exact retries, conflicting amount for same ID => null. Opening and every running balance must be nonnegative or return null."
+    ]
+  ]
+}
