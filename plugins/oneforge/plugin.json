@@ -1,6 +1,48 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "oneforge",
-  "version": "0.4.0",
-  "description": "Build software from a short brief and verify critical user journeys with local checks."
+  "version": "0.4.1",
+  "description": "Build software from a short brief and verify critical user journeys with local checks.",
+  "author": {
+    "name": "OneForge",
+    "url": "https://oneforge.pointycamel8.chatgpt.site"
+  },
+  "homepage": "https://oneforge.pointycamel8.chatgpt.site",
+  "repository": "https://github.com/flew20001/oneforge",
+  "keywords": [
+    "coding",
+    "acceptance testing",
+    "developer tools"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "OneForge",
+        "shortDescription": "Build and test software",
+        "longDescription": "Turn a brief into a runnable project in a coding workspace. Define acceptance checks, test user workflows and save a local report with results tied to the checked files. Requires Python 3.10+ and a host with file and command access. Local checks do not certify production readiness.",
+        "developerName": "OneForge",
+        "category": "Developer Tools",
+        "capabilities": [
+          "Plan acceptance checks",
+          "Build a runnable project",
+          "Verify local workflows",
+          "Resume a saved project"
+        ],
+        "websiteURL": "https://oneforge.pointycamel8.chatgpt.site",
+        "supportURL": "https://oneforge.pointycamel8.chatgpt.site/support.html",
+        "privacyPolicyURL": "https://oneforge.pointycamel8.chatgpt.site/privacy.html",
+        "defaultPrompt": [
+          "Build a repair tracker with a searchable queue and CSV export.",
+          "Make a booking calendar and test overlapping reservations.",
+          "Resume my project and recheck the workflows affected by edits."
+        ],
+        "brandColor": "#0C4036",
+        "brandColorDark": "#BCFF8D",
+        "logo": "./assets/logo.svg",
+        "logoDark": "./assets/logo-dark.svg",
+        "composerIcon": "./assets/icon.svg",
+        "composerIconDark": "./assets/icon-dark.svg"
+      }
+    }
+  }
 }

@@ -2,11 +2,17 @@
 
 **Describe the software once. Get a runnable project and a report showing what actually passed.**
 
-[Website and demo](https://oneforge.pointycamel8.chatgpt.site) · [CRM trial](bench/crm/README.md) · [Download v0.4.0](https://github.com/flew20001/oneforge/releases/tag/v0.4.0) · [中文说明](docs/zh.md) · [RelayOps](bench/relay/README.md) · [GridShift](bench/grid/README.md) · [Web trial](bench/web/README.md) · [CLI trial](bench/README.md)
+[Website and demo](https://oneforge.pointycamel8.chatgpt.site) · [CRM trial](bench/crm/README.md) · [Download v0.4.1](https://github.com/flew20001/oneforge/releases/tag/v0.4.1) · [中文说明](docs/zh.md) · [RelayOps](bench/relay/README.md) · [GridShift](bench/grid/README.md) · [Web trial](bench/web/README.md) · [CLI trial](bench/README.md)
 
 OneForge is a Codex plugin and a portable skill for coding agents. It turns a brief into acceptance checks, helps the agent test a working product, and saves enough context to pick up the job in a fresh chat. A local Python helper lists the files that changed and the checks that need to run again.
 
-## New in 0.4 · Preview an acceptance plan
+## Eight paired small tasks
+
+Both groups passed 88/88 hidden inputs. The tests caught 39/40 simple faults without OneForge and 40/40 with it. In a follow-up with realistic rule changes, they caught 31/32 without and 29/32 with it. No consistent advantage emerged. [Read the limitations and replay all 16 GPT-6.2 Sol submissions](bench/short/README.md).
+
+Version 0.4.1 adds directory metadata and icons. The skill is unchanged from 0.4.0. Use the Codex or portable installation below. The directory ZIP is a review package. [Privacy](https://oneforge.pointycamel8.chatgpt.site/privacy.html) · [Support](https://oneforge.pointycamel8.chatgpt.site/support.html)
+
+## Preview an acceptance plan
 
 > Use OneForge to build a multi-tenant CRM for a small sales team.
 
@@ -57,15 +63,15 @@ See [the workflow and helper examples](plugins/oneforge/skills/oneforge/referenc
 Use a recent Codex CLI with support for `codex plugin add`. The local tool needs Python 3.10+ and file and terminal access. The core requires no third-party packages or separate OneForge account. Browser checks additionally need Playwright and a compatible browser. The host model still uses its own allowance.
 
 ```sh
-codex plugin marketplace add flew20001/oneforge --ref v0.4.0
+codex plugin marketplace add flew20001/oneforge --ref v0.4.1
 codex plugin add oneforge@oneforge-lab
 ```
 
-Start a fresh session in an empty project and mention OneForge in the request. If your CLI cannot load Git marketplaces, [download the Codex zip](https://github.com/flew20001/oneforge/releases/download/v0.4.0/oneforge-codex-0.4.0.zip), extract it, run `codex plugin marketplace add .` from the extracted root, then run the second command above.
+Start a fresh session in an empty project and mention OneForge in the request. If your CLI cannot load Git marketplaces, [download the Codex zip](https://github.com/flew20001/oneforge/releases/download/v0.4.1/oneforge-codex-0.4.1.zip), extract it, run `codex plugin marketplace add .` from the extracted root, then run the second command above.
 
 ## Install in DeepSeek Harness
 
-Extract the [skill zip](https://github.com/flew20001/oneforge/releases/download/v0.4.0/oneforge-skill-0.4.0.zip) into your project's `.dsh/skills/` folder so the file is at `.dsh/skills/oneforge/SKILL.md`. Open that project and ask the agent to use OneForge. Requires the [filesystem skill provider](https://github.com/deepseek-ai/deepseek-harness/tree/bb6cdc38265d7e445b9ae6e18ff025cc918a9b87/packages/skill/skill-filesystem). Provider discovery and loading were tested locally. Model execution was tested in Codex only.
+Extract the [skill zip](https://github.com/flew20001/oneforge/releases/download/v0.4.1/oneforge-skill-0.4.1.zip) into your project's `.dsh/skills/` folder so the file is at `.dsh/skills/oneforge/SKILL.md`. Open that project and ask the agent to use OneForge. Requires the [filesystem skill provider](https://github.com/deepseek-ai/deepseek-harness/tree/bb6cdc38265d7e445b9ae6e18ff025cc918a9b87/packages/skill/skill-filesystem). Provider discovery and loading were tested locally. Model execution was tested in Codex only.
 
 ## What you get
 

@@ -2,7 +2,13 @@
 
 把一句需求交给现有的编程助手。OneForge 引导它写出可运行的项目、验证核心流程、检查失败时数据是否完好，并交付本地验收报告。
 
-[下载 v0.4.0](https://github.com/flew20001/oneforge/releases/tag/v0.4.0) · [实验和原始结果](../bench/README.md) · [English](../README.md)
+[下载 v0.4.1](https://github.com/flew20001/oneforge/releases/tag/v0.4.1) · [实验和原始结果](../bench/README.md) · [English](../README.md)
+
+## 0.4.1 发布与小任务对照
+
+新增目录提交包、图标、隐私和支持页，技能内容与 0.4.0 一致。手动安装请使用 Codex 包或 Skill 包。目录提交包仅供上架审核。
+
+GPT-6.2 Sol 低推理档完成 8 对独立小任务。功能检查两组都是 88/88。普通错误检出为原生 39/40、插件 40/40，追加业务规则实验为原生 31/32、插件 29/32。两次差距各来自一个任务，不能证明稳定提升。[完整数据、代码及复现方法](../bench/short/README.md)
 
 ## 0.4 版的一句话实验
 
@@ -19,7 +25,7 @@
 **Codex** 支持插件命令的版本可以运行
 
 ```sh
-codex plugin marketplace add flew20001/oneforge --ref v0.4.0
+codex plugin marketplace add flew20001/oneforge --ref v0.4.1
 codex plugin add oneforge@oneforge-lab
 ```
 

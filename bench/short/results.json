@@ -1,0 +1,632 @@
+{
+  "cart-a": {
+    "frozen": {
+      "missed": [],
+      "raw": 0,
+      "baseline": 0,
+      "activated": [
+        "normal",
+        "invalid",
+        "zero",
+        "edge",
+        "large"
+      ],
+      "caught": [
+        "normal",
+        "invalid",
+        "zero",
+        "edge",
+        "large"
+      ],
+      "errors": []
+    },
+    "diagnostic": {
+      "missed": [],
+      "raw": 0,
+      "baseline": 0,
+      "activated": [
+        "rule0",
+        "rule1",
+        "rule2",
+        "rule3"
+      ],
+      "caught": [
+        "rule0",
+        "rule1",
+        "rule2",
+        "rule3"
+      ],
+      "errors": []
+    }
+  },
+  "cart-b": {
+    "frozen": {
+      "missed": [],
+      "raw": 0,
+      "baseline": 0,
+      "activated": [
+        "normal",
+        "invalid",
+        "zero",
+        "edge",
+        "large"
+      ],
+      "caught": [
+        "normal",
+        "invalid",
+        "zero",
+        "edge",
+        "large"
+      ],
+      "errors": []
+    },
+    "diagnostic": {
+      "missed": [],
+      "raw": 0,
+      "baseline": 0,
+      "activated": [
+        "rule0",
+        "rule2"
+      ],
+      "caught": [
+        "rule0",
+        "rule2"
+      ],
+      "errors": []
+    }
+  },
+  "expiry-a": {
+    "frozen": {
+      "missed": [],
+      "raw": 0,
+      "baseline": 0,
+      "activated": [
+        "normal",
+        "invalid",
+        "zero",
+        "edge",
+        "large"
+      ],
+      "caught": [
+        "normal",
+        "invalid",
+        "zero",
+        "edge",
+        "large"
+      ],
+      "errors": []
+    },
+    "diagnostic": {
+      "missed": [],
+      "raw": 0,
+      "baseline": 0,
+      "activated": [
+        "rule0",
+        "rule1",
+        "rule2",
+        "rule3"
+      ],
+      "caught": [
+        "rule0",
+        "rule1",
+        "rule2",
+        "rule3"
+      ],
+      "errors": []
+    }
+  },
+  "expiry-b": {
+    "frozen": {
+      "missed": [],
+      "raw": 0,
+      "baseline": 0,
+      "activated": [
+        "normal",
+        "invalid",
+        "zero",
+        "edge",
+        "large"
+      ],
+      "caught": [
+        "normal",
+        "invalid",
+        "zero",
+        "edge",
+        "large"
+      ],
+      "errors": []
+    },
+    "diagnostic": {
+      "missed": [],
+      "raw": 0,
+      "baseline": 0,
+      "activated": [
+        "rule0",
+        "rule1",
+        "rule2",
+        "rule3"
+      ],
+      "caught": [
+        "rule0",
+        "rule1",
+        "rule2",
+        "rule3"
+      ],
+      "errors": []
+    }
+  },
+  "fifo-a": {
+    "frozen": {
+      "missed": [],
+      "raw": 0,
+      "baseline": 0,
+      "activated": [
+        "normal",
+        "invalid",
+        "zero",
+        "large"
+      ],
+      "caught": [
+        "normal",
+        "invalid",
+        "zero",
+        "large"
+      ],
+      "errors": []
+    },
+    "diagnostic": {
+      "missed": [],
+      "raw": 0,
+      "baseline": 0,
+      "activated": [
+        "rule0",
+        "rule1",
+        "rule2",
+        "rule3"
+      ],
+      "caught": [
+        "rule0",
+        "rule1",
+        "rule2",
+        "rule3"
+      ],
+      "errors": []
+    }
+  },
+  "fifo-b": {
+    "frozen": {
+      "missed": [],
+      "raw": 0,
+      "baseline": 0,
+      "activated": [
+        "normal",
+        "invalid",
+        "zero",
+        "edge",
+        "large"
+      ],
+      "caught": [
+        "normal",
+        "invalid",
+        "zero",
+        "edge",
+        "large"
+      ],
+      "errors": []
+    },
+    "diagnostic": {
+      "missed": [],
+      "raw": 0,
+      "baseline": 0,
+      "activated": [
+        "rule0",
+        "rule1",
+        "rule2",
+        "rule3"
+      ],
+      "caught": [
+        "rule0",
+        "rule1",
+        "rule2",
+        "rule3"
+      ],
+      "errors": []
+    }
+  },
+  "ledger-a": {
+    "frozen": {
+      "missed": [],
+      "raw": 0,
+      "baseline": 0,
+      "activated": [
+        "normal",
+        "invalid",
+        "zero",
+        "edge",
+        "large"
+      ],
+      "caught": [
+        "normal",
+        "invalid",
+        "zero",
+        "edge",
+        "large"
+      ],
+      "errors": []
+    },
+    "diagnostic": {
+      "missed": [],
+      "raw": 0,
+      "baseline": 0,
+      "activated": [
+        "rule0",
+        "rule1",
+        "rule2",
+        "rule3"
+      ],
+      "caught": [
+        "rule0",
+        "rule1",
+        "rule2",
+        "rule3"
+      ],
+      "errors": []
+    }
+  },
+  "ledger-b": {
+    "frozen": {
+      "missed": [],
+      "raw": 0,
+      "baseline": 0,
+      "activated": [
+        "normal",
+        "invalid",
+        "zero",
+        "edge",
+        "large"
+      ],
+      "caught": [
+        "normal",
+        "invalid",
+        "zero",
+        "edge",
+        "large"
+      ],
+      "errors": []
+    },
+    "diagnostic": {
+      "missed": [],
+      "raw": 0,
+      "baseline": 0,
+      "activated": [
+        "rule0",
+        "rule1",
+        "rule2",
+        "rule3"
+      ],
+      "caught": [
+        "rule0",
+        "rule1",
+        "rule2",
+        "rule3"
+      ],
+      "errors": []
+    }
+  },
+  "merge-a": {
+    "frozen": {
+      "missed": [],
+      "raw": 0,
+      "baseline": 0,
+      "activated": [
+        "normal",
+        "invalid",
+        "zero",
+        "edge",
+        "large"
+      ],
+      "caught": [
+        "normal",
+        "invalid",
+        "zero",
+        "edge",
+        "large"
+      ],
+      "errors": []
+    },
+    "diagnostic": {
+      "missed": [],
+      "raw": 0,
+      "baseline": 0,
+      "activated": [
+        "rule0",
+        "rule1",
+        "rule2",
+        "rule3"
+      ],
+      "caught": [
+        "rule0",
+        "rule1",
+        "rule2",
+        "rule3"
+      ],
+      "errors": []
+    }
+  },
+  "merge-b": {
+    "frozen": {
+      "missed": [],
+      "raw": 0,
+      "baseline": 0,
+      "activated": [
+        "normal",
+        "invalid",
+        "zero",
+        "edge",
+        "large"
+      ],
+      "caught": [
+        "normal",
+        "invalid",
+        "zero",
+        "edge",
+        "large"
+      ],
+      "errors": []
+    },
+    "diagnostic": {
+      "missed": [],
+      "raw": 0,
+      "baseline": 0,
+      "activated": [
+        "rule0",
+        "rule1",
+        "rule2",
+        "rule3"
+      ],
+      "caught": [
+        "rule0",
+        "rule1",
+        "rule2",
+        "rule3"
+      ],
+      "errors": []
+    }
+  },
+  "rank-a": {
+    "frozen": {
+      "missed": [],
+      "raw": 0,
+      "baseline": 0,
+      "activated": [
+        "normal",
+        "invalid",
+        "zero",
+        "edge",
+        "large"
+      ],
+      "caught": [
+        "normal",
+        "invalid",
+        "zero",
+        "edge",
+        "large"
+      ],
+      "errors": []
+    },
+    "diagnostic": {
+      "missed": [],
+      "raw": 0,
+      "baseline": 0,
+      "activated": [
+        "rule0",
+        "rule2",
+        "rule3"
+      ],
+      "caught": [
+        "rule0",
+        "rule2",
+        "rule3"
+      ],
+      "errors": []
+    }
+  },
+  "rank-b": {
+    "frozen": {
+      "missed": [],
+      "raw": 0,
+      "baseline": 0,
+      "activated": [
+        "normal",
+        "invalid",
+        "zero",
+        "edge",
+        "large"
+      ],
+      "caught": [
+        "normal",
+        "invalid",
+        "zero",
+        "edge",
+        "large"
+      ],
+      "errors": []
+    },
+    "diagnostic": {
+      "missed": [],
+      "raw": 0,
+      "baseline": 0,
+      "activated": [
+        "rule0",
+        "rule2",
+        "rule3"
+      ],
+      "caught": [
+        "rule0",
+        "rule2",
+        "rule3"
+      ],
+      "errors": []
+    }
+  },
+  "route-a": {
+    "frozen": {
+      "missed": [],
+      "raw": 0,
+      "baseline": 0,
+      "activated": [
+        "normal",
+        "invalid",
+        "zero",
+        "edge",
+        "large"
+      ],
+      "caught": [
+        "normal",
+        "invalid",
+        "zero",
+        "edge",
+        "large"
+      ],
+      "errors": []
+    },
+    "diagnostic": {
+      "missed": [],
+      "raw": 0,
+      "baseline": 0,
+      "activated": [
+        "rule0",
+        "rule1",
+        "rule2",
+        "rule3"
+      ],
+      "caught": [
+        "rule0",
+        "rule1",
+        "rule2",
+        "rule3"
+      ],
+      "errors": []
+    }
+  },
+  "route-b": {
+    "frozen": {
+      "missed": [],
+      "raw": 0,
+      "baseline": 0,
+      "activated": [
+        "normal",
+        "invalid",
+        "zero",
+        "edge",
+        "large"
+      ],
+      "caught": [
+        "normal",
+        "invalid",
+        "zero",
+        "edge",
+        "large"
+      ],
+      "errors": []
+    },
+    "diagnostic": {
+      "missed": [],
+      "raw": 0,
+      "baseline": 0,
+      "activated": [
+        "rule0",
+        "rule1",
+        "rule2",
+        "rule3"
+      ],
+      "caught": [
+        "rule0",
+        "rule1",
+        "rule2",
+        "rule3"
+      ],
+      "errors": []
+    }
+  },
+  "split-a": {
+    "frozen": {
+      "missed": [],
+      "raw": 0,
+      "baseline": 0,
+      "activated": [
+        "normal",
+        "invalid",
+        "zero",
+        "edge",
+        "large"
+      ],
+      "caught": [
+        "normal",
+        "invalid",
+        "zero",
+        "edge",
+        "large"
+      ],
+      "errors": []
+    },
+    "diagnostic": {
+      "missed": [],
+      "raw": 0,
+      "baseline": 0,
+      "activated": [
+        "rule0",
+        "rule1",
+        "rule2",
+        "rule3"
+      ],
+      "caught": [
+        "rule0",
+        "rule1",
+        "rule2",
+        "rule3"
+      ],
+      "errors": []
+    }
+  },
+  "split-b": {
+    "frozen": {
+      "missed": [],
+      "raw": 0,
+      "baseline": 0,
+      "activated": [
+        "normal",
+        "invalid",
+        "zero",
+        "edge",
+        "large"
+      ],
+      "caught": [
+        "normal",
+        "invalid",
+        "zero",
+        "edge",
+        "large"
+      ],
+      "errors": []
+    },
+    "diagnostic": {
+      "missed": [],
+      "raw": 0,
+      "baseline": 0,
+      "activated": [
+        "rule0",
+        "rule1",
+        "rule2",
+        "rule3"
+      ],
+      "caught": [
+        "rule0",
+        "rule1",
+        "rule2",
+        "rule3"
+      ],
+      "errors": []
+    }
+  }
+}
